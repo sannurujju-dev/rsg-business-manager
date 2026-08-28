@@ -1,0 +1,20 @@
+{
+    "name": "RSG Business Manager",
+    "short_name": "RSG Manager",
+    "description": "Simple Business Management App",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#d4af37",
+    "orientation": "portrait",
+
+    "icons": [
+        {
+            "src": "logo.png",
+            "sizes": "1536x1536",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ]
+}

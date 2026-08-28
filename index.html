@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width,
+                   initial-scale=1.0,
+                   maximum-scale=1.0,
+                   user-scalable=no">
+
+    <meta name="theme-color" content="#d4af37">
+
+    <title>RSG Business Manager Ridu</title>
+
+    <link rel="stylesheet" href="style.css">
+
+  
+  
+<link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#d4af37">
+  
+</head>
+
+<body>
+
+<!-- ========================================
+     SPLASH SCREEN
+======================================== -->
+
+<div id="splashScreen" class="splash-screen">
+
+    <div class="splash-logo">
+        <img src="logo.png"
+             alt="RSG Logo"
+             onerror="this.style.display='none';">
+    </div>
+
+    <h1>RSG</h1>
+    <p>Business Manager</p>
+
+</div>
+
+
+<!-- ========================================
+     PIN LOCK SCREEN
+======================================== -->
+
+<div id="pinScreen" class="pin-screen">
+
+    <div class="pin-box">
+
+        <div class="pin-logo">
+            <img src="logo.png"
+                 alt="RSG Logo"
+                 onerror="this.style.display='none';">
+        </div>
+
+        <h2>RSG Business Manager Ridu</h2>
+        <p>Enter your PIN to continue</p>
+
+        <input
+            type="password"
+            id="pinInput"
+            maxlength="4"
+            inputmode="numeric"
+            placeholder="••••">
+
+        <label class="show-pin">
+            <input type="checkbox" id="showPin">
+            <span>Show PIN</span>
+        </label>
+
+        <button id="unlockBtn" type="button">
+            Unlock
+        </button>
+
+        <p id="pinMessage" class="pin-message"></p>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================
+     MAIN APP
+======================================== -->
+
+<div id="app" class="app">
+
+
+    <!-- ====================================
+         HEADER
+    ==================================== -->
+
+    <header class="app-header">
+
+        <div class="header-left">
+
+            <div class="header-logo">
+                <img src="logo.png"
+                     alt="RSG"
+                     onerror="this.style.display='none';">
+            </div>
+
+            <div>
+                <h1>RSG</h1>
+                <span>Business Manager</span>
+            </div>
+
+        </div>
+
+        <button
+            id="headerSettingsBtn"
+            class="header-icon-btn"
+            type="button"
+            aria-label="Settings">
+
+            ⚙️
+
+        </button>
+
+    </header>
+
+
+    <!-- ====================================
+         MAIN CONTENT
+    ==================================== -->
+
+    <main class="main-content">
+
+
+        <!-- ==================================
+             DASHBOARD SCREEN
+        ================================== -->
+
+        <section
+            id="dashboardScreen"
+            class="screen active">
+
+            <div class="page-title">
+
+                <div>
+                    <h2>Dashboard</h2>
+                    <p>Business overview</p>
+                </div>
+
+            </div>
+
+
+            <!-- Balance -->
+
+            <div class="balance-card">
+
+                <div class="balance-label">
+                    Total Balance
+                </div>
+
+                <div
+                    id="dashboardBalance"
+                    class="balance-amount">
+                    ৳0
+                </div>
+
+            </div>
+
+
+            <!-- Today Summary -->
+
+            <div class="summary-grid">
+
+                <div class="summary-card income-summary">
+
+                    <div class="summary-icon">
+                        ↑
+                    </div>
+
+                    <div>
+                        <span>Today's Income</span>
+
+                        <strong id="todayIncome">
+                            ৳0
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card expense-summary">
+
+                    <div class="summary-icon">
+                        ↓
+                    </div>
+
+                    <div>
+                        <span>Today's Expense</span>
+
+                        <strong id="todayExpense">
+                            ৳0
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Monthly Summary -->
+
+            <div class="section-heading">
+
+                <h3>This Month</h3>
+
+            </div>
+
+
+            <div class="monthly-summary-card">
+
+                <div class="monthly-item">
+
+                    <span>Income</span>
+
+                    <strong id="monthlyIncome">
+                        ৳0
+                    </strong>
+
+                </div>
+
+
+                <div class="monthly-item">
+
+                    <span>Expense</span>
+
+                    <strong id="monthlyExpense">
+                        ৳0
+                    </strong>
+
+                </div>
+
+
+                <div class="monthly-item">
+
+                    <span>Profit</span>
+
+                    <strong id="monthlyProfit">
+                        ৳0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- Recent Transactions -->
+
+            <div class="section-heading">
+
+                <h3>Recent Transactions</h3>
+
+                <button
+                    id="viewAllTransactionsBtn"
+                    type="button">
+                    View All
+                </button>
+
+            </div>
+
+
+            <div
+                id="dashboardTransactions"
+                class="transaction-list">
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================
+             CASHBOX SCREEN
+        ================================== -->
+
+        <section
+            id="cashboxScreen"
+            class="screen">
+
+            <div class="page-title">
+
+                <div>
+                    <h2>Cashbox</h2>
+                    <p>Manage your transactions</p>
+                </div>
+
+            </div>
+
+
+            <!-- Cashbox Balance -->
+
+            <div class="cashbox-balance-card">
+
+                <span>Available Balance</span>
+
+                <strong id="cashboxBalance">
+                    ৳0
+                </strong>
+
+            </div>
+
+
+            <!-- Income Expense -->
+
+            <div class="summary-grid">
+
+                <div class="summary-card income-summary">
+
+                    <div class="summary-icon">
+                        ↑
+                    </div>
+
+                    <div>
+                        <span>Total Income</span>
+
+                        <strong id="cashboxIncome">
+                            ৳0
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card expense-summary">
+
+                    <div class="summary-icon">
+                        ↓
+                    </div>
+
+                    <div>
+                        <span>Total Expense</span>
+
+                        <strong id="cashboxExpense">
+                            ৳0
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Add Buttons -->
+
+            <div class="cashbox-actions">
+
+                <button
+                    id="addIncomeBtn"
+                    class="add-income-btn"
+                    type="button">
+
+                    <span>＋</span>
+                    Add Income
+
+                </button>
+
+
+                <button
+                    id="addExpenseBtn"
+                    class="add-expense-btn"
+                    type="button">
+
+                    <span>−</span>
+                    Add Expense
+
+                </button>
+
+            </div>
+
+
+            <!-- Transaction Form -->
+
+            <div
+                id="transactionForm"
+                class="transaction-form hidden">
+
+                <div class="form-header">
+
+                    <div>
+                        <h3 id="transactionFormTitle">
+                            Add Transaction
+                        </h3>
+
+                        <p>
+                            Enter transaction details
+                        </p>
+                    </div>
+
+                    <button
+                        id="closeTransactionForm"
+                        type="button">
+                        ×
+                    </button>
+
+                </div>
+
+
+                <label>
+                    Description
+                </label>
+
+                <input
+                    type="text"
+                    id="transactionDescription"
+                    placeholder="e.g. Product sale">
+
+
+                <label>
+                    Amount
+                </label>
+
+                <input
+                    type="number"
+                    id="transactionAmount"
+                    inputmode="decimal"
+                    placeholder="0">
+
+
+                <label>
+                    Type
+                </label>
+
+                <select id="transactionType">
+
+                    <option value="income">
+                        Income
+                    </option>
+
+                    <option value="expense">
+                        Expense
+                    </option>
+
+                </select>
+
+
+                <button
+                    id="saveTransactionBtn"
+                    type="button">
+
+                    Save Transaction
+
+                </button>
+
+            </div>
+
+
+            <!-- Search -->
+
+            <div class="transaction-tools">
+
+                <input
+                    type="search"
+                    id="transactionSearch"
+                    placeholder="Search transactions...">
+
+
+                <select id="transactionFilter">
+
+                    <option value="all">
+                        All
+                    </option>
+
+                    <option value="income">
+                        Income
+                    </option>
+
+                    <option value="expense">
+                        Expense
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Transactions -->
+
+            <div class="section-heading">
+
+                <h3>Transactions</h3>
+
+            </div>
+
+
+            <div
+                id="transactionList"
+                class="transaction-list">
+
+            </div>
+
+
+            <!-- Empty State -->
+
+            <div
+                id="emptyTransactions"
+                class="empty-state">
+
+                <div class="empty-icon">
+                    💰
+                </div>
+
+                <h3>No Transactions Yet</h3>
+
+                <p>
+                    Your transactions will appear here.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================
+             MONTHLY REPORT SCREEN
+        ================================== -->
+
+        <section
+            id="reportScreen"
+            class="screen">
+
+            <div class="page-title">
+
+                <div>
+                    <h2>Monthly Report</h2>
+                    <p>Your monthly business summary</p>
+                </div>
+
+            </div>
+
+
+            <div class="report-card">
+
+                <div class="report-row">
+
+                    <span>Monthly Income</span>
+
+                    <strong id="reportIncome">
+                        ৳0
+                    </strong>
+
+                </div>
+
+
+                <div class="report-row">
+
+                    <span>Monthly Expense</span>
+
+                    <strong id="reportExpense">
+                        ৳0
+                    </strong>
+
+                </div>
+
+
+                <div class="report-row report-profit">
+
+                    <span>Monthly Profit</span>
+
+                    <strong id="reportProfit">
+                        ৳0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="report-info">
+
+                <h3>Report Period</h3>
+
+                <p id="reportMonth">
+                    Current Month
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================
+             SETTINGS SCREEN
+        ================================== -->
+
+        <section
+            id="settingsScreen"
+            class="screen">
+
+            <div class="page-title">
+
+                <div>
+                    <h2>Settings</h2>
+                    <p>Manage your app</p>
+                </div>
+
+            </div>
+
+
+            <div class="settings-list">
+
+
+                <button
+                    id="changePinBtn"
+                    class="settings-item"
+                    type="button">
+
+                    <span class="settings-item-icon">
+                        🔐
+                    </span>
+
+                    <span>
+                        <strong>Change PIN</strong>
+                        <small>
+                            Update your security PIN
+                        </small>
+                    </span>
+
+                    <span>›</span>
+
+                </button>
+
+
+                <button
+                    id="backupBtn"
+                    class="settings-item"
+                    type="button">
+
+                    <span class="settings-item-icon">
+                        💾
+                    </span>
+
+                    <span>
+                        <strong>Backup Data</strong>
+                        <small>
+                            Save your business data
+                        </small>
+                    </span>
+
+                    <span>›</span>
+
+                </button>
+
+
+                <label
+    for="restoreFileInput"
+    class="settings-item"
+    style="cursor:pointer;">
+
+    <span class="settings-item-icon">
+        ♻️
+    </span>
+
+    <span>
+        <strong>Restore Data</strong>
+        <small>
+            Restore saved backup
+        </small>
+    </span>
+
+    <span>›</span>
+
+                </label>
+
+
+                <button
+                    id="lockAppBtn"
+                    class="settings-item"
+                    type="button">
+
+                    <span class="settings-item-icon">
+                        🔒
+                    </span>
+
+                    <span>
+                        <strong>Lock App</strong>
+                        <small>
+                            Lock the application
+                        </small>
+                    </span>
+
+                    <span>›</span>
+
+                </button>
+
+
+                <div class="app-version">
+
+                    RSG Business Manager
+                    <br>
+                    Version 3.0
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- ====================================
+         BOTTOM NAVIGATION
+    ==================================== -->
+
+    <nav class="bottom-nav">
+
+        <button
+            class="nav-item active"
+            data-screen="dashboardScreen"
+            type="button">
+
+            <span class="nav-icon">⌂</span>
+            <span>Dashboard</span>
+
+        </button>
+
+
+        <button
+            class="nav-item"
+            data-screen="cashboxScreen"
+            type="button">
+
+            <span class="nav-icon">৳</span>
+            <span>Cashbox</span>
+
+        </button>
+
+
+        <button
+            class="nav-item"
+            data-screen="reportScreen"
+            type="button">
+
+            <span class="nav-icon">▥</span>
+            <span>Report</span>
+
+        </button>
+
+
+        <button
+            class="nav-item"
+            data-screen="settingsScreen"
+            type="button">
+
+            <span class="nav-icon">⚙</span>
+            <span>Settings</span>
+
+        </button>
+
+    </nav>
+
+</div>
+
+
+
+<!-- ========================================
+     TRANSACTION DETAILS MODAL
+======================================== -->
+
+<div
+    id="detailsModal"
+    class="modal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <h3>Transaction Details</h3>
+
+            <button
+                id="closeDetailsModal"
+                type="button">
+                ×
+            </button>
+
+        </div>
+
+
+        <div
+            id="detailsTypeIcon"
+            class="details-icon">
+            ↑
+        </div>
+
+
+        <div
+            id="detailsAmount"
+            class="details-amount">
+            ৳0
+        </div>
+
+
+        <div
+            id="detailsType"
+            class="details-type">
+            Income
+        </div>
+
+
+        <div class="details-info">
+
+            <div>
+                <span>Description</span>
+                <strong id="detailsDescription">—</strong>
+            </div>
+
+            <div>
+                <span>Date & Time</span>
+                <strong id="detailsDate">—</strong>
+            </div>
+
+            <div>
+                <span>Transaction ID</span>
+                <strong id="detailsId">—</strong>
+            </div>
+
+        </div>
+
+
+        <div class="modal-actions">
+
+            <button
+                id="detailsEditBtn"
+                type="button">
+                Edit
+            </button>
+
+            <button
+                id="detailsDeleteBtn"
+                type="button">
+                Delete
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ========================================
+     DELETE CONFIRMATION MODAL
+======================================== -->
+
+<div
+    id="deleteModal"
+    class="modal">
+
+    <div class="modal-box">
+
+        <div class="delete-icon">
+            ⚠️
+        </div>
+
+        <h3>Delete Transaction?</h3>
+
+        <p>
+            This transaction will be permanently deleted.
+        </p>
+
+        <div class="modal-actions">
+
+            <button
+                id="cancelDeleteBtn"
+                type="button">
+                Cancel
+            </button>
+
+            <button
+                id="confirmDeleteBtn"
+                type="button">
+                Delete
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ========================================
+     CHANGE PIN MODAL
+======================================== -->
+
+<div
+    id="pinChangeModal"
+    class="modal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <h3>Change PIN</h3>
+
+            <button
+                id="closePinChangeModal"
+                type="button">
+                ×
+            </button>
+
+        </div>
+
+
+        <input
+            type="password"
+            id="oldPinInput"
+            maxlength="4"
+            inputmode="numeric"
+            placeholder="Current PIN">
+
+
+        <input
+            type="password"
+            id="newPinInput"
+            maxlength="4"
+            inputmode="numeric"
+            placeholder="New PIN">
+
+
+        <input
+            type="password"
+            id="confirmPinInput"
+            maxlength="4"
+            inputmode="numeric"
+            placeholder="Confirm New PIN">
+
+
+        <p id="changePinMessage"></p>
+
+
+        <button
+            id="savePinBtn"
+            type="button">
+            Save PIN
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- ========================================
+     RESTORE FILE INPUT
+======================================== -->
+
+<input
+    type="file"
+    id="restoreFileInput"
+    accept="application/json,.json">
+
+
+
+<!-- ========================================
+     JAVASCRIPT
+======================================== -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
